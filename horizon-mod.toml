@@ -10,7 +10,7 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "0a875da91dbb0fdcb7ba8c42c11341aa229af51a"
+horizon = "334d6d20fe6c1506e7ada5fe46d6fba44fcc915a"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
 
 [[native.module]]
@@ -40,7 +40,11 @@ bindings = [
 [[native.mixin]]
 id = "arm"
 target = "horizon_client::game::frame_geometry::Game<'_>::first_person_arm"
-kind = "HEAD"
+# Preserve RenderArmEvent, including other mods' cancellation and extra vertices.
+kind = "BEFORE_CALL"
+selector = "horizon_client::mobs::render_model"
+require = 1
+ordinal = 0
 cancellable = true
 helper = "src/mixins/arm.rs"
 bindings = [
